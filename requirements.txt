@@ -1,0 +1,14 @@
+numpy
+pandas
+librosa
+soundfile
+scikit-learn
+tensorflow
+matplotlib
+plotly
+fastapi
+uvicorn[standard]
+python-multipart
+requests
+streamlit
+locust

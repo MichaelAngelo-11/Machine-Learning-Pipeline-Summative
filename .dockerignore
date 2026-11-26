@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.git/
+data/_esc50_raw/
+data/
+FSD50K.eval_audio.z01
+FSD50K.eval_audio.zip
+results/locust_results/

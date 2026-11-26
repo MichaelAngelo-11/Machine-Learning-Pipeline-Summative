@@ -1,0 +1,578 @@
+{
+  "dataset": "FSD50K eval, restricted weak-label pilot",
+  "model_sha256": "37ea2bff11feb2b83fbe53dfa82ee8e1451004dc5899c2990bfe9c8228b4f884",
+  "samples": 12,
+  "support": {
+    "chainsaw": 3,
+    "rooster": 9
+  },
+  "accuracy": 0.5,
+  "weighted_precision": 0.875,
+  "weighted_recall": 0.5,
+  "weighted_f1": 0.6357142857142858,
+  "classes": [
+    "chainsaw",
+    "clock_tick",
+    "crackling_fire",
+    "crying_baby",
+    "dog",
+    "helicopter",
+    "rain",
+    "rooster",
+    "sea_waves",
+    "sneezing"
+  ],
+  "confusion_matrix": [
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      5,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "classification_report": {
+    "chainsaw": {
+      "precision": 0.5,
+      "recall": 0.3333333333333333,
+      "f1-score": 0.4,
+      "support": 3.0
+    },
+    "clock_tick": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "crackling_fire": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "crying_baby": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "dog": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "helicopter": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "rain": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "rooster": {
+      "precision": 1.0,
+      "recall": 0.5555555555555556,
+      "f1-score": 0.7142857142857143,
+      "support": 9.0
+    },
+    "sea_waves": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "sneezing": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "accuracy": 0.5,
+    "macro avg": {
+      "precision": 0.15,
+      "recall": 0.08888888888888888,
+      "f1-score": 0.11142857142857143,
+      "support": 12.0
+    },
+    "weighted avg": {
+      "precision": 0.875,
+      "recall": 0.5,
+      "f1-score": 0.6357142857142858,
+      "support": 12.0
+    }
+  },
+  "predictions": [
+    {
+      "freesound_id": "328097",
+      "actual": "chainsaw",
+      "predicted": "helicopter",
+      "confidence": 0.17892850935459137,
+      "source_url": "https://freesound.org/s/328097/",
+      "title": "Outside Sound",
+      "uploader": "KeeganRichard",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "ground_truth_labels": [
+        "Sawing",
+        "Bird",
+        "Engine",
+        "Wild_animals",
+        "Animal",
+        "Tools"
+      ],
+      "metadata_tags": [
+        "chainsaw",
+        "bird",
+        "birds",
+        "forest",
+        "nature"
+      ]
+    },
+    {
+      "freesound_id": "396464",
+      "actual": "chainsaw",
+      "predicted": "chainsaw",
+      "confidence": 0.28701162338256836,
+      "source_url": "https://freesound.org/s/396464/",
+      "title": "Chainsaw_cutting trees.wav",
+      "uploader": "Jedo",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "ground_truth_labels": [
+        "Sawing",
+        "Engine",
+        "Tools"
+      ],
+      "metadata_tags": [
+        "trees",
+        "cutting",
+        "chainsaw",
+        "2stroke",
+        "engine"
+      ]
+    },
+    {
+      "freesound_id": "413550",
+      "actual": "chainsaw",
+      "predicted": "sea_waves",
+      "confidence": 0.2862273156642914,
+      "source_url": "https://freesound.org/s/413550/",
+      "title": "Chainsaw",
+      "uploader": "forfie",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "ground_truth_labels": [
+        "Sawing",
+        "Engine",
+        "Tools"
+      ],
+      "metadata_tags": [
+        "saw",
+        "cut",
+        "chainsaw",
+        "wood"
+      ]
+    },
+    {
+      "freesound_id": "423119",
+      "actual": "rooster",
+      "predicted": "sea_waves",
+      "confidence": 0.2482798993587494,
+      "source_url": "https://freesound.org/s/423119/",
+      "title": "Medieval City - SAMPLE.wav",
+      "uploader": "OGsoundFX",
+      "license": "http://creativecommons.org/licenses/by/3.0/",
+      "ground_truth_labels": [
+        "Male_speech_and_man_speaking",
+        "Female_speech_and_woman_speaking",
+        "Crowd",
+        "Church_bell",
+        "Laughter",
+        "Dog",
+        "Chicken_and_rooster",
+        "Fowl",
+        "Livestock_and_farm_animals_and_working_animals",
+        "Speech",
+        "Human_voice",
+        "Human_group_actions",
+        "Domestic_animals_and_pets",
+        "Animal",
+        "Bell"
+      ],
+      "metadata_tags": [
+        "historical",
+        "laughing",
+        "dog",
+        "knight",
+        "town",
+        "rooster",
+        "baby",
+        "busy",
+        "dirt",
+        "medieval",
+        "gaming",
+        "speaking",
+        "mud",
+        "accent",
+        "ancient",
+        "horse",
+        "city",
+        "soundscape",
+        "chicken",
+        "design",
+        "street",
+        "fantasy",
+        "pig",
+        "sound",
+        "people",
+        "crowd"
+      ]
+    },
+    {
+      "freesound_id": "344917",
+      "actual": "rooster",
+      "predicted": "chainsaw",
+      "confidence": 0.24139389395713806,
+      "source_url": "https://freesound.org/s/344917/",
+      "title": "rooster and boiling pot.wav",
+      "uploader": "Liancu",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "ground_truth_labels": [
+        "Boiling",
+        "Frying_(food)",
+        "Chicken_and_rooster",
+        "Liquid",
+        "Domestic_sounds_and_home_sounds",
+        "Fowl",
+        "Livestock_and_farm_animals_and_working_animals",
+        "Animal"
+      ],
+      "metadata_tags": [
+        "bubbling",
+        "country",
+        "pot",
+        "cooking",
+        "rooster",
+        "boiling",
+        "hor",
+        "frying",
+        "chicken",
+        "stove"
+      ]
+    },
+    {
+      "freesound_id": "80846",
+      "actual": "rooster",
+      "predicted": "sea_waves",
+      "confidence": 0.2841523587703705,
+      "source_url": "https://freesound.org/s/80846/",
+      "title": "sw_PoultryBarn_cs8049.wav",
+      "uploader": "jppi_Stu",
+      "license": "http://creativecommons.org/licenses/by/3.0/",
+      "ground_truth_labels": [
+        "Crowd",
+        "Bird_vocalization_and_bird_call_and_bird_song",
+        "Chicken_and_rooster",
+        "Human_group_actions",
+        "Bird",
+        "Wild_animals",
+        "Animal",
+        "Fowl",
+        "Livestock_and_farm_animals_and_working_animals"
+      ],
+      "metadata_tags": [
+        "animals",
+        "barn",
+        "birds",
+        "chickens",
+        "fair",
+        "farm",
+        "field-recording",
+        "fowl",
+        "poultry",
+        "public",
+        "roosters"
+      ]
+    },
+    {
+      "freesound_id": "385820",
+      "actual": "rooster",
+      "predicted": "rooster",
+      "confidence": 0.27945536375045776,
+      "source_url": "https://freesound.org/s/385820/",
+      "title": "Rooster Crowing",
+      "uploader": "LoafDV",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "ground_truth_labels": [
+        "Chicken_and_rooster",
+        "Fowl",
+        "Livestock_and_farm_animals_and_working_animals",
+        "Animal"
+      ],
+      "metadata_tags": [
+        "chicken",
+        "cock-a-doodle-doo",
+        "rooster",
+        "crowing",
+        "crow",
+        "cocking"
+      ]
+    },
+    {
+      "freesound_id": "88478",
+      "actual": "rooster",
+      "predicted": "crying_baby",
+      "confidence": 0.2620733976364136,
+      "source_url": "https://freesound.org/s/88478/",
+      "title": "poule.wav",
+      "uploader": "davidou",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "ground_truth_labels": [
+        "Chicken_and_rooster",
+        "Fowl",
+        "Livestock_and_farm_animals_and_working_animals",
+        "Animal"
+      ],
+      "metadata_tags": [
+        "animal",
+        "animals",
+        "chicken",
+        "farm",
+        "noise",
+        "rooster"
+      ]
+    },
+    {
+      "freesound_id": "347040",
+      "actual": "rooster",
+      "predicted": "rooster",
+      "confidence": 0.4280470311641693,
+      "source_url": "https://freesound.org/s/347040/",
+      "title": "rooster singing in the morning",
+      "uploader": "caculo",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "ground_truth_labels": [
+        "Chicken_and_rooster",
+        "Fowl",
+        "Livestock_and_farm_animals_and_working_animals",
+        "Animal"
+      ],
+      "metadata_tags": [
+        "farm",
+        "cock",
+        "rooster",
+        "animal",
+        "chicken",
+        "agriculture",
+        "bird"
+      ]
+    },
+    {
+      "freesound_id": "404133",
+      "actual": "rooster",
+      "predicted": "rooster",
+      "confidence": 0.39012524485588074,
+      "source_url": "https://freesound.org/s/404133/",
+      "title": "Rooster Crowing.mp3",
+      "uploader": "arundasstp",
+      "license": "http://creativecommons.org/licenses/by/3.0/",
+      "ground_truth_labels": [
+        "Chicken_and_rooster",
+        "Fowl",
+        "Livestock_and_farm_animals_and_working_animals",
+        "Animal"
+      ],
+      "metadata_tags": [
+        "bird",
+        "cock",
+        "rooster",
+        "crowing",
+        "bird-call",
+        "cockerel",
+        "nature",
+        "field-recording"
+      ]
+    },
+    {
+      "freesound_id": "100785",
+      "actual": "rooster",
+      "predicted": "rooster",
+      "confidence": 0.2988937497138977,
+      "source_url": "https://freesound.org/s/100785/",
+      "title": "rooster 1.aif",
+      "uploader": "Tomlija",
+      "license": "http://creativecommons.org/licenses/by/3.0/",
+      "ground_truth_labels": [
+        "Chicken_and_rooster",
+        "Fowl",
+        "Livestock_and_farm_animals_and_working_animals",
+        "Animal"
+      ],
+      "metadata_tags": [
+        "ambience",
+        "animal",
+        "atmosphere",
+        "chicken",
+        "chickens",
+        "cock",
+        "farm",
+        "foley",
+        "get",
+        "get-up",
+        "h4n",
+        "hen",
+        "hens",
+        "morning",
+        "rooster",
+        "rural",
+        "sfx",
+        "tomlija",
+        "up",
+        "village",
+        "wake",
+        "wake-up",
+        "zoo",
+        "zoom"
+      ]
+    },
+    {
+      "freesound_id": "21711",
+      "actual": "rooster",
+      "predicted": "rooster",
+      "confidence": 0.41400936245918274,
+      "source_url": "https://freesound.org/s/21711/",
+      "title": "galo.wav",
+      "uploader": "matiasromero",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "ground_truth_labels": [
+        "Chicken_and_rooster",
+        "Fowl",
+        "Livestock_and_farm_animals_and_working_animals",
+        "Animal"
+      ],
+      "metadata_tags": [
+        "ear-to-the-earth",
+        "field-recording",
+        "nature",
+        "rooster"
+      ]
+    }
+  ],
+  "selection_method": "Exclude IDs in full ESC-50; include only CC0/CC-BY; require FSD50K ground-truth Sawing plus exact chainsaw tag for chainsaw, or Chicken_and_rooster plus exact rooster tag for rooster.",
+  "limitations": "Only 12 weak-label pilot clips (3 chainsaw, 9 rooster); FSD50K metadata tags are user-contributed. Not a representative benchmark."
+}
