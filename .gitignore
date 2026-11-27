@@ -4,4 +4,3 @@ FSD50K.eval_audio.z01
 __pycache__/
 .venv/
 *.pyc
-results/locust_results/
