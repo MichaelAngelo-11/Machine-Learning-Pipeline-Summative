@@ -39,13 +39,17 @@ def dataset_features():
 
 with tab_mon:
     health, metrics = api_get("/health"), api_get("/metrics")
-    c1, c2, c3, c4 = st.columns(4)
+    c1, c2, c3, c4, c5 = st.columns(5)
     c1.metric("API status", "Online" if health else "Offline")
+    seconds = int(health.get("uptime_seconds", 0)) if health else 0
+    uptime_text = (f"{seconds // 3600}h {seconds % 3600 // 60}m" if seconds >= 3600
+                   else f"{seconds // 60}m {seconds % 60}s")
+    c2.metric("API uptime", uptime_text)
     if metrics:
-        c2.metric("Model version", metrics.get("version"))
-        c3.metric("Last trained", metrics.get("trained_at"))
+        c3.metric("Model version", metrics.get("version"))
+        c4.metric("Last trained", metrics.get("trained_at"))
         validation_accuracy = metrics.get("validation_accuracy", metrics["accuracy"])
-        c4.metric("Validation accuracy", f"{validation_accuracy:.2%}")
+        c5.metric("Validation accuracy", f"{validation_accuracy:.2%}")
         st.write({k: round(metrics[k], 3) for k in ("precision", "recall", "f1")})
         cm = pd.DataFrame(metrics["confusion_matrix"], index=metrics["classes"],
                           columns=metrics["classes"])
@@ -87,6 +91,10 @@ with tab_re:
         r = requests.post(f"{API}/upload-data", data={"label": label},
                           files=[("files", (u.name, u.getvalue())) for u in ups])
         st.write(r.json())
+    recorded = api_get("/uploads")
+    if recorded and recorded["uploads"]:
+        st.subheader("Recorded uploads (database)")
+        st.dataframe(pd.DataFrame(recorded["uploads"]))
     if st.button("Retrain model"):
         st.write(requests.post(f"{API}/retrain").json())
     if st.button("Refresh retraining status"):

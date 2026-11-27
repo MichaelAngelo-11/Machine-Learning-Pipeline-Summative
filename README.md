@@ -6,16 +6,18 @@ End-to-end ML pipeline: a CNN classifies 5-second `.wav` clips (ESC-10 subset of
 
 This project classifies short audio recordings into one of 10 sound categories. Upload a `.wav` file through the dashboard to get a predicted class and confidence score. The dashboard also shows dataset visualizations and model metrics. Users can upload labelled audio for retraining; a candidate model is evaluated before replacing the current model, so a candidate that performs worse is rejected. The FastAPI backend serves predictions and retraining endpoints, and the application is packaged with Docker for cloud deployment.
 
-- **Deployment URL:** http://172.198.141.104:8501
-- **Demo video:** [_video_](https://youtu.be/eCX2HWhN6rc)
+- **Deployment URL:** http://172.198.141.104:8501 (dashboard; API on port 8000)
+- **Deployed model:** version 2, trained 26 Nov 2026, 85% fold-4 validation accuracy. The local `models/` copy may differ, so the README's model metrics describe the local version 1 model (68.8%).
+- **Demo video:** [Demo video](https://youtu.be/eCX2HWhN6rc)
 
 ## Project structure
 ```
+notebook/   audio_model_analysis.ipynb (training, fit diagnostics, evaluation)
 src/        preprocessing, model, training, evaluation, prediction, retraining, data download
 api/        FastAPI app (api/main.py)
 dashboard/  Streamlit app (dashboard/app.py)
 data/       train/, test/, new_data/ (not committed)
-models/     audio_model.keras, metadata.json
+models/     audio_model.h5, metadata.json
 results/    evaluation plots and Locust output
 ```
 
@@ -25,7 +27,7 @@ python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 python src/download_data.py     # ESC-50 (~600 MB) -> ESC-10 subset in data/
-python src/train.py             # trains and saves models/audio_model.keras
+python src/train.py             # trains and saves models/audio_model.h5
 uvicorn api.main:app --port 8000
 streamlit run dashboard/app.py  # in a second terminal
 ```
@@ -57,18 +59,19 @@ The load balancer exposes port 8000 and the dashboard exposes 8501; use
 `--scale api=1` for the single-container comparison. Stop the standard Compose
 stack first to avoid port conflicts.
 
-| Test | Users | Containers | Avg (ms) | Median (ms) | p95 (ms) | Req/s | Failures |
+| Endpoint | Requests | Failures | Median (ms) | Average (ms) | p95 (ms) | Max (ms) | Req/s |
 |---|---|---|---|---|---|---|---|
-| 1 | 10 | 1 | 210 | 190 | 400 | 4.45 | 0 |
-| 2 | 50 | 1 | 2777 | 1800 | 8700 | 7.61 | 0 |
-| 3 | 50 | 2 | 2212 | 1800 | 5600 | 9.09 | 0 |
-| 4 | 100 | 2 | 3111 | 2500 | 8500 | 9.61 | 0 |
+| `POST /predict` | 442 | 0 | 2700 | 2654 | 3900 | 16396 | 7.45 |
+| `GET /health` | 82 | 0 | 6100 | 5564 | 7600 | 16296 | 1.38 |
+| **Total** | **524** | **0** | **2800** | **3110** | **7200** | **16396** | **8.84** |
 
-These are local Docker Desktop results from 30-second tests (Locust 2.47.0,
-spawn rate 5 users/s), with the CNN warmed before each run. Counts and
-latencies aggregate `/predict` and `/health` requests. The two-container
-configuration spread requests across both API replicas. Results are
-workstation-specific and exploratory, not a cloud capacity benchmark.
+Test: Locust 2.47.0, 50 users, spawn rate 5 users/s, 1 minute, headless, against
+the single-container `docker compose` stack on a local Docker Desktop
+workstation. The raw CSVs are in [`results/locust_results/`](results/locust_results/)
+(`test1_stats.csv`, `test1_stats_history.csv`, `test1_failures.csv`). This is one
+run on one container with the version 1 model, so it is an exploratory result,
+not a cloud capacity benchmark. A multi-container comparison was not repeated for
+this submission.
 
 ## Model evaluation
 
@@ -98,7 +101,7 @@ fold 5. The confusion matrix and training history are saved under `results/`.
 
 ### Notebook fit diagnostics
 
-[`audio_model_analysis.ipynb`](audio_model_analysis.ipynb) compares the baseline
+[`notebook/audio_model_analysis.ipynb`](notebook/audio_model_analysis.ipynb) compares the baseline
 CNN, spectrogram augmentation, and a mixup-regularized candidate on the fold-4
 development split. Mixup reduced the fit-validation accuracy gap from 10.4 to
 7.5 points while reaching 77.5% validation accuracy (weighted F1 0.773);

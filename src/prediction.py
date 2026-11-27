@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from preprocessing import preprocess_file  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-MODEL_PATH = ROOT / "models" / "audio_model.keras"
+MODEL_PATH = ROOT / "models" / "audio_model.h5"
 META_PATH = ROOT / "models" / "metadata.json"
 
 _model = None
