@@ -47,7 +47,7 @@ Upload labelled `.wav` files in the dashboard's Retraining tab, then click Retra
 2. Install Docker and Docker Compose, then clone this repo.
 3. Copy `models/` to the VM, and `data/` too if you want the dashboard charts and Locust.
 4. Run `docker compose up -d --build`.
-5. Browse to `http://<vm-public-ip>:8501`.
+5. Open the deployed Azure web app on port `8501`.
 
 ## Load testing (Locust)
 ```
